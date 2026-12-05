@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Decision Trace · Pilot control room</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><main>
+<header><div class="brand"><span class="mark" aria-hidden="true">↳</span><span>DECISION TRACE</span></div><span class="badge">● EMBEDDED GRAPH · RELATE</span></header>
+<section class="hero">
+<p class="eyebrow">FACTORY AI / CHANGE CONTROL</p>
+<h1>Evidence changes.<br>What needs a <em>retest?</em></h1>
+<p>Trace a revised invoice or approval back to the exact pilot decisions it affects. Leave unrelated decisions alone.</p>
+<div class="context"><span>Fictional example · Case ERP–17</span><span>Preview only · No ERP actions</span></div>
+</section>
+<section class="workspace" aria-label="Decision impact workspace">
+<aside class="guide"><p class="eyebrow">01 / SELECT CHANGE</p><h2>Revision scenarios</h2><p>Compare fresh evidence against the previously approved run.</p><div id="scenarios"></div><p class="engine-note"><strong>Actual graph query.</strong> Relate follows dependency edges from the changed evidence. The browser does not infer the answer.</p></aside>
+<div class="results">
+<div class="revision"><div><p class="eyebrow">02 / COMPARE EVIDENCE</p><h2 id="revision">Loading revision</h2></div><button id="copy" disabled>Copy JSON receipt</button></div>
+<p id="status" role="status" aria-live="polite">Loading the embedded graph…</p>
+<div id="changes" class="changes"></div>
+<div id="counts" class="counts"></div>
+<div class="split"><section><p class="eyebrow">03 / IMPACT</p><h3>Recheck decisions</h3><div id="impacted"></div></section><section><p class="eyebrow kept">04 / UNCHANGED</p><h3>Keep decisions</h3><div id="retained"></div></section></div>
+<section class="retests"><p class="eyebrow">05 / HANDOVER</p><h3>Retest checklist</h3><div id="retests"></div></section>
+<details class="graph"><summary>Inspect the graph query</summary><pre>MATCH path=(result)-[:DEPENDS_ON*1..8]-&gt;(evidence)
+WHERE evidence.id IN $changed
+RETURN result, path</pre><p>This excerpt shows the traversal. The server returns complete node order for every matched path.</p></details>
+</div></section><footer>DECISION TRACE <span>/</span> LOCAL-FIRST PILOT REVIEW <span>/</span> NO KEYS, NO EXTERNAL CALLS</footer>
+</main></body></html>
